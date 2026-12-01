@@ -104,17 +104,20 @@ main{position:relative;isolation:isolate;overflow:hidden;padding-top:var(--hh);b
 /* artikel (konten dari editor admin, tema gelap) */
 #p-content{padding:clamp(28px,3.5vw,48px) 0 40px;overflow:hidden;margin-bottom:0}
 #p-content *{box-sizing:border-box}
-/* Preserve the exact Quill block order and inline image formatting authored in admin. */
-#p-content p:empty{display:none!important;margin:0!important}
-#p-content p,#p-content div,#p-content span{height:auto!important;min-height:0!important}
+/* Portfolio content must preserve the Quill editor's authored layout.
+   Inline image width, height, margins, alignment, position and transform are
+   intentionally not reset here: Admin's Free Image Formatter writes them. */
+#p-content p:empty{display:none!important}
 #p-content img{
-  display:block!important;
-  height:auto!important;
-  max-width:100%!important;
-  max-height:none!important;
-  vertical-align:bottom!important;
+  display:block;
+  max-width:100%;
+  height:auto;
+  max-height:none;
+  vertical-align:middle;
+  border-radius:12px;
+  margin:1rem 0;
 }
-#p-content p{position:relative;margin-bottom:1.25rem;line-height:1.75;color:rgba(255,255,255,.78);font-weight:300;font-size:clamp(15px,1.25vw,18px)}
+#p-content p:has(> img){overflow:visible}
 #p-content h1,#p-content h2,#p-content h3{font-weight:400;letter-spacing:-.03em;color:#fff;margin:2rem 0 1rem;line-height:1.1}
 #p-content > *:first-child{margin-top:0!important}
 #p-content h1{font-size:clamp(34px,4vw,56px)}
@@ -125,9 +128,7 @@ main{position:relative;isolation:isolate;overflow:hidden;padding-top:var(--hh);b
 #p-content blockquote{border-left:2px solid #fff;padding-left:1.25rem;margin:1.5rem 0;font-family:var(--serif);font-style:italic;font-size:1.3em;color:#fff}
 iframe.ql-video,.kf-yt-frame{width:100%;aspect-ratio:16/9;height:auto!important;border:0;margin:1.5rem 0;display:block;border-radius:12px}
 
-/* Images remain in their original editor paragraphs, never auto-converted to a grid. */
-#p-content p:has(> img){width:100%;max-width:100%}
-#p-content img{object-fit:contain}
+/* Portfolio images are rendered in their original editor blocks. */
 /* more works */
 .mw{margin-top:clamp(32px,4vw,56px);padding:clamp(32px,4vw,56px) 0 clamp(56px,7vw,100px);border-top:1px solid rgba(255,255,255,.25)}
 .mw-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:clamp(20px,3vw,40px)}
@@ -375,8 +376,9 @@ function renderFreeformContent(project){
   if(!(project.content_html&&project.content_html.trim()!==''))return;
   c.innerHTML=project.content_html;
 
-  // Pertahankan struktur HTML Quill apa adanya agar urutan, ukuran,
-  // alignment, spacing, dan posisi gambar sama dengan susunan di admin.
+  // Jangan mengelompokkan, memindahkan, atau membungkus ulang node Quill.
+  // HTML dan inline style dari Admin adalah sumber tata letak Detail Project.
+
   $$('img',c).forEach(i=>i.addEventListener('load',exterminateGhostSpaces));
   let n=0;const iv=setInterval(()=>{exterminateGhostSpaces();if(++n>15)clearInterval(iv)},200);
   exterminateGhostSpaces();
