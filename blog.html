@@ -712,6 +712,26 @@ nav .btn{padding:9px 18px;font-size:12px;letter-spacing:.12em;text-transform:upp
   nav a:not(.btn){padding:4px 0;border-bottom:1px solid transparent}
   nav a[aria-current=page],nav a.act{border-bottom-color:#fff;box-shadow:none;padding-bottom:4px}
 }
+
+
+/* Mobile blog covers: show the complete uploaded image without cropping. */
+@media (max-width:600px){
+  #blog-grid .card .th{
+    height:auto;
+    aspect-ratio:auto;
+    overflow:hidden;
+  }
+  #blog-grid .card .th img{
+    display:block;
+    width:100%;
+    height:auto;
+    max-height:none;
+    object-fit:contain;
+    object-position:center;
+    transform:none;
+  }
+  #blog-grid .card:hover .th img{transform:none}
+}
 </style>
 </body>
 </html>
