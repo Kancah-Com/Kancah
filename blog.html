@@ -714,19 +714,18 @@ nav .btn{padding:9px 18px;font-size:12px;letter-spacing:.12em;text-transform:upp
 }
 
 
-/* Mobile blog covers: show the complete uploaded image without cropping. */
+/* Mobile blog covers: same 16:10 crop as desktop, scaled to screen width. */
 @media (max-width:600px){
   #blog-grid .card .th{
+    aspect-ratio:16/10;
     height:auto;
-    aspect-ratio:auto;
     overflow:hidden;
   }
   #blog-grid .card .th img{
     display:block;
     width:100%;
-    height:auto;
-    max-height:none;
-    object-fit:contain;
+    height:100%;
+    object-fit:cover;
     object-position:center;
     transform:none;
   }
